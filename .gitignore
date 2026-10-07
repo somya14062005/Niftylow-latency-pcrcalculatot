@@ -1,0 +1,5 @@
+build/
+*.o
+nifty_edge
+.vscode/
+.idea/
