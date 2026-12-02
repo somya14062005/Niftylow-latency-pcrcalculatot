@@ -6,7 +6,6 @@
 #include <atomic>
 #include <new>
 
-// Global flag to enable/disable heap allocation tracking
 inline std::atomic<bool> g_heap_allocation_forbidden{false};
 
 inline void enable_heap_guard() {
@@ -17,11 +16,10 @@ inline void disable_heap_guard() {
     g_heap_allocation_forbidden.store(false, std::memory_order_relaxed);
 }
 
-// Override global operator new to catch illegal heap allocations on hot path
 inline void* operator new(std::size_t size) {
     if (g_heap_allocation_forbidden.load(std::memory_order_relaxed)) {
-        std::cerr << "\n[CRITICAL ERROR] FATAL: Illegal heap allocation detected on critical path! (" 
-                  << size << " bytes requested)\n";
+        std::cerr << "\n[CRITICAL ERROR] FATAL: Illegal heap allocation detected! (" 
+                  << size << " bytes)\n";
         std::abort();
     }
     void* ptr = std::malloc(size);
