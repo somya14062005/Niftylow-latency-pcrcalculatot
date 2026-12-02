@@ -36,3 +36,7 @@ NiftyEdge is a high-frequency trading (HFT) quantitative options analytics and e
 ### 3. Verification & Safety Guards
 - **Heap Guard**: Overridden global `operator new` triggers `std::abort()` if dynamic allocations occur inside hot paths.
 - **Valgrind Memcheck**: Clean memory footprint (`0 errors from 0 contexts`).
+
+## Phase 2: Shared-Memory IPC & Live PCR Engine
+- **Shared Memory & Ingestion:** Streams market data via Python ingestion modules (`python_ingest/`) into shared memory buffers (`shm_layout.py`, `shm_mapper.py`, `shm_writer.py`, `src/shm_reader.cpp`) without heap allocations on the hot path.
+- **Put-Call Ratio (PCR) Analytics:** Computes real-time strike and option-chain Put-Call Ratio metrics (`python_ingest/pcr_engine.py`, `tests/test_pcr.cpp`) alongside C++ writer/reader daemons (`src/writer_daemon.cpp`, `src/reader_main.cpp`).
